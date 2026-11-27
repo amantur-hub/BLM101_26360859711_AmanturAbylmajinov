@@ -1,5 +1,3 @@
-# Python ile PPM Formatinda Gorsel Uretici (Pixel Art Generator)
-
 def sayi_al(mesaj, alt, ust):
 #Bu fonksiyon kullanicidan alt ile ust arasinda bir tam sayi alir.
 #Gecersiz giriste tekrar sorar.
