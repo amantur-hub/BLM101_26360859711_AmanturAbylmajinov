@@ -57,7 +57,7 @@ def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
 
 
 #Sonraki satirlar programin akisini yonetir: menu, boyut, renkler, dosya yazma.
-print("Hangisi uretmek istersiniz?")
+print("Hangisini uretmek istersiniz?")
 print("1- Satranc Tahtasi Deseni")
 print("2- Renkli Cizgili Desen")
 print("3- Iki Renk Arasi Gradyan")
