@@ -31,7 +31,6 @@ def cizgili_renk(x, y, genislik, yukseklik, renk1, renk2):
         return renk1
     return renk2
 
-
 def gradyan_rengi(x, y, genislik, yukseklik, renk1, renk2):
 #Bu fonksiyon soldan saga renk1'den renk2'ye gecis yapan
 #gradyan icin (x, y) pikselinin rengini verir.
@@ -40,7 +39,6 @@ def gradyan_rengi(x, y, genislik, yukseklik, renk1, renk2):
     g = int(renk1[1] + (renk2[1] - renk1[1]) * oran)
     b = int(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
-
 
 def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
 #Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
@@ -54,7 +52,6 @@ def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
                 r, g, b = desen(x, y, genislik, yukseklik, renk1, renk2)
                 dosya.write(str(r) + " " + str(g) + " " + str(b) + " ")
             dosya.write("\n")
-
 
 #Sonraki satirlar programin akisini yonetir: menu, boyut, renkler, dosya yazma.
 print("Hangisini uretmek istersiniz?")
