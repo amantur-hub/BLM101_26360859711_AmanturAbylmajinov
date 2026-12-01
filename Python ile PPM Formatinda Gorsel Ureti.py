@@ -38,10 +38,10 @@ def gradyan_rengi(x, y, genislik, yukseklik, renk1, renk2):
     b = int(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
 
-def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
+def ppm_yaz(genislik, yukseklik, desen, renk1, renk2):
 #Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
 #genislik yukseklik, 255), sonra ic ice donguyle her pikselin RGB'sini yazar.
-    with open(dosya_adi, "w") as dosya:
+    with open("resim.ppm", "w") as dosya:
         dosya.write("P3\n")
         dosya.write(str(genislik) + " " + str(yukseklik) + "\n")
         dosya.write("255\n")
@@ -71,5 +71,5 @@ elif secim == 2:
 else:   
     desen = gradyan_rengi
 
-ppm_yaz("resim.ppm", genislik, yukseklik, desen, renk1, renk2)
+ppm_yaz(genislik, yukseklik, desen, renk1, renk2)
 print("resim.ppm olusturuldu. Bir goruntuleyici ile acabilirsiniz.")
