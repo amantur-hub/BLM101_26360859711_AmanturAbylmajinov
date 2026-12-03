@@ -1,6 +1,6 @@
 # BLM101_26360859711_AmanturAbylmajinov
 
-# 2. Proje - Python ile PPM Formatinıda Gorsel Uretici (Pixel Art Generator)
+# 2. Proje - Python ile PPM Formatında Görsel Üretici (Pixel Art Generator)
 
 # Kod ne is yapıyor
 Program, kullanıcının sectigi desene gore tamamen kodla renkli bir ".ppm" resim dosyası ("resim.ppm") uretir. PPM (Portable Pixmap) metin tabanlı bir gorsel formatıdır. Her pikselin RGB degeri düz yazı olarak dosyaya yazılır.
