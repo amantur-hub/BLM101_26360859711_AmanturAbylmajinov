@@ -32,4 +32,4 @@ Program sırasıyla şunları sorar: desen numarası, genişlik, yukseklik, 1. r
    - Satranc: `(x + y)` cift ise 1. renk, tek ise 2. renk.
    - Cizgili: `x` cift ise 1. renk, tek ise 2. renk.
    - Gradyan: `oran = x / (genislik - 1)` ile her renk kanalı 1. renkten 2. renge dogrusal gecer.
->>>>>>> Stashed changes
+   
