@@ -1,6 +1,8 @@
+# Python ile PPM Formatinda Gorsel Uretici (Pixel Art Generator)
+
 def sayi_al(mesaj, alt, ust):
-#Bu fonksiyon kullanicidan alt ile ust arasinda bir tam sayi alir.
-#Gecersiz giriste tekrar sorar.
+    # Bu fonksiyon kullanicidan alt ile ust arasinda bir tam sayi alir.
+    # Gecersiz giriste tekrar sorar.
     while True:
         giris = input(mesaj)
         if giris.isdigit() and alt <= int(giris) <= ust:
@@ -8,7 +10,7 @@ def sayi_al(mesaj, alt, ust):
         print("Gecersiz deger! " + str(alt) + " ile " + str(ust) + " arasinda bir sayi girin.")
 
 def renk_al(isim):
-#Bu fonksiyon kullanicidan R, G, B degerlerini (0-255) alir ve dondurur.
+    # Bu fonksiyon kullanicidan R, G, B degerlerini (0-255) alir ve dondurur.
     print(isim + " icin RGB degerlerini girin:")
     r = sayi_al("R (0-255): ", 0, 255)
     g = sayi_al("G (0-255): ", 0, 255)
@@ -16,44 +18,34 @@ def renk_al(isim):
     return (r, g, b)
 
 def satranc_rengi(x, y, genislik, yukseklik, renk1, renk2):
-#Bu fonksiyon satranc tahtasi deseni icin (x, y) pikselinin rengini verir.
-#x + y cift ise birinci renk, tek ise ikinci renk kullanilir.
+    # Bu fonksiyon satranc tahtasi deseni icin (x, y) pikselinin rengini verir.
+    # x + y cift ise birinci renk, tek ise ikinci renk kullanilir.
     if (x + y) % 2 == 0:
         return renk1
     return renk2
 
 def cizgili_renk(x, y, genislik, yukseklik, renk1, renk2):
-#Bu fonksiyon dikey cizgili desen icin (x, y) pikselinin rengini verir.
-#Cift siradaki sutunlar birinci renk, tek siradakiler ikinci renk olur.
+    # Bu fonksiyon dikey cizgili desen icin (x, y) pikselinin rengini verir.
+    # Cift siradaki sutunlar birinci renk, tek siradakiler ikinci renk olur.
     if x % 2 == 0:
         return renk1
     return renk2
 
+
 def gradyan_rengi(x, y, genislik, yukseklik, renk1, renk2):
-<<<<<<< HEAD:main.py.py
-    # Bu fonksiyon soldan saga renk1'den renk2'ye gecis yapar
+    # Bu fonksiyon soldan saga renk1'den renk2'ye gecis yapan
     # gradyan icin (x, y) pikselinin rengini verir.
-    # Yeni Değer = Renk1 + (Renk2 - Renk1) * oran
-=======
-#Bu fonksiyon soldan saga renk1'den renk2'ye gecis yapan
-#gradyan icin (x, y) pikselinin rengini verir.
->>>>>>> 359cc33eb640a1338f6bb28673cabc97df910802:Python ile PPM Formatinda Gorsel Ureti.py
     oran = x / max(genislik - 1, 1)  # 0 ile 1 arasinda bir deger
     r = int(renk1[0] + (renk2[0] - renk1[0]) * oran)
     g = int(renk1[1] + (renk2[1] - renk1[1]) * oran)
     b = int(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
 
-<<<<<<< HEAD:main.py.py
-def ppm_yaz (genislik, yukseklik, desen, renk1, renk2):
-    # Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3, 
+
+def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
+    # Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
     # genislik yukseklik, 255), sonra ic ice donguyle her pikselin RGB'sini yazar.
-=======
-def ppm_yaz(genislik, yukseklik, desen, renk1, renk2):
-#Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
-#genislik yukseklik, 255), sonra ic ice donguyle her pikselin RGB'sini yazar.
->>>>>>> 359cc33eb640a1338f6bb28673cabc97df910802:Python ile PPM Formatinda Gorsel Ureti.py
-    with open("resim.ppm", "w") as dosya:
+    with open(dosya_adi, "w") as dosya:
         dosya.write("P3\n")
         dosya.write(str(genislik) + " " + str(yukseklik) + "\n")
         dosya.write("255\n")
@@ -63,13 +55,9 @@ def ppm_yaz(genislik, yukseklik, desen, renk1, renk2):
                 dosya.write(str(r) + " " + str(g) + " " + str(b) + " ")
             dosya.write("\n")
 
-<<<<<<< HEAD:main.py.py
+
 # Sonraki satirlar programin akisini yonetir: menu, boyut, renkler, dosya yazma.
 print("Hangisi uretmek istersiniz?")
-=======
-#Sonraki satirlar programin akisini yonetir: menu, boyut, renkler, dosya yazma.
-print("Hangisini uretmek istersiniz?")
->>>>>>> 359cc33eb640a1338f6bb28673cabc97df910802:Python ile PPM Formatinda Gorsel Ureti.py
 print("1- Satranc Tahtasi Deseni")
 print("2- Renkli Cizgili Desen")
 print("3- Iki Renk Arasi Gradyan")
@@ -88,9 +76,5 @@ elif secim == 2:
 else:   
     desen = gradyan_rengi
 
-ppm_yaz(genislik, yukseklik, desen, renk1, renk2)
-<<<<<<< HEAD:main.py.py
+ppm_yaz("resim.ppm", genislik, yukseklik, desen, renk1, renk2)
 print("resim.ppm olusturuldu. Bir goruntuleyici ile acabilirsiniz.")
-=======
-print("resim.ppm olusturuldu. Bir goruntuleyici ile acabilirsiniz.")
->>>>>>> 359cc33eb640a1338f6bb28673cabc97df910802:Python ile PPM Formatinda Gorsel Ureti.py
