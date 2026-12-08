@@ -32,15 +32,34 @@ def cizgili_renk(x, y, genislik, yukseklik, renk1, renk2):
     return renk2
 
 
-def gradyan_rengi(x, y, genislik, yukseklik, renk1, renk2):
-    # Bu fonksiyon soldan saga renk1'den renk2'ye gecis yapan
-    # gradyan icin (x, y) pikselinin rengini verir.
-    oran = x / max(genislik - 1, 1)  # 0 ile 1 arasinda bir deger
+def yon_al():
+    # Bu fonksiyon kullanicidan gradyan yonunu (yatay veya dikey) yazmasini ister.
+    # "dusey" de dikey ile ayni anlamda kabul edilir. Gecersiz giriste tekrar sorar.
+    while True:
+        yon = input("Gradyan yonu (yatay / dikey): ").strip().lower()
+        if yon in ("yatay", "dikey", "dusey"):
+            return yon
+        print("Gecersiz deger! 'yatay' veya 'dikey' yazin.")
+
+def renk_gecisi(renk1, renk2, oran):
+    # Bu fonksiyon renk1 ile renk2 arasinda, oran (0 ile 1 arasi) kadar ilerlenmis rengi hesaplar.
+    # Yeni Deger = Renk1 + (Renk2 - Renk1) * oran
     r = int(renk1[0] + (renk2[0] - renk1[0]) * oran)
     g = int(renk1[1] + (renk2[1] - renk1[1]) * oran)
     b = int(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
 
+def gradyan_yatay(x, y, genislik, yukseklik, renk1, renk2):
+    # Bu fonksiyon soldan saga renk1'den renk2'ye gecen gradyan icin
+    # (x, y) pikselinin rengini verir. Oran x'e gore degisir.
+    oran = x / max(genislik - 1, 1)
+    return renk_gecisi(renk1, renk2, oran)
+
+def gradyan_dikey(x, y, genislik, yukseklik, renk1, renk2):
+    # Bu fonksiyon yukaridan asagiya renk1'den renk2'ye gecen gradyan icin
+    # (x, y) pikselinin rengini verir. Oran y'ye gore degisir.
+    oran = y / max(yukseklik - 1, 1)
+    return renk_gecisi(renk1, renk2, oran)
 
 def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
     # Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
@@ -74,7 +93,11 @@ if secim == 1:
 elif secim == 2:
     desen = cizgili_renk
 else:   
-    desen = gradyan_rengi
+    yon = yon_al()
+    if yon == "yatay":
+        desen = gradyan_yatay
+    else:
+        desen = gradyan_dikey
 
 ppm_yaz("resim.ppm", genislik, yukseklik, desen, renk1, renk2)
 print("resim.ppm olusturuldu. Bir goruntuleyici ile acabilirsiniz.")
