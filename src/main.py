@@ -61,6 +61,29 @@ def gradyan_dikey(x, y, genislik, yukseklik, renk1, renk2):
     oran = y / max(yukseklik - 1, 1)
     return renk_gecisi(renk1, renk2, oran)
 
+def bolme_al():
+    # Bu fonksiyon kullanicidan iki renkli karenin bolme yonunu (sol-sag veya ust-alt) ister.
+    # Gecersiz giriste tekrar sorar.
+    while True:
+        bolme = input("Bolme yonu (sol-sag / ust-alt): ").strip().lower()
+        if bolme in ("sol-sag", "ust-alt"):
+            return bolme
+        print("Gecersiz deger! 'sol-sag' veya 'ust-alt' yazin.")
+
+def sol_sag(x, y, genislik, yukseklik, renk1, renk2):
+    # Bu fonksiyon resmi sol ve sag olmak uzere ikiye boler ve (x, y) pikselinin rengini verir.
+    # Sol yarim birinci renk, sag yarim ikinci renk olur.
+    if x < genislik / 2:
+        return renk1
+    return renk2
+
+def ust_alt(x, y, genislik, yukseklik, renk1, renk2):
+    # Bu fonksiyon resmi ust ve alt olmak uzere ikiye boler ve (x, y) pikselinin rengini verir.
+    # Ust yarim birinci renk, alt yarim ikinci renk olur.
+    if y < yukseklik / 2:
+        return renk1
+    return renk2       
+
 def ppm_yaz(dosya_adi, genislik, yukseklik, desen, renk1, renk2):
     # Bu fonksiyon .ppm dosyasini olusturur: once baslik satirlarini (P3,
     # genislik yukseklik, 255), sonra ic ice donguyle her pikselin RGB'sini yazar.
@@ -80,7 +103,8 @@ print("Hangisi uretmek istersiniz?")
 print("1- Satranc Tahtasi Deseni")
 print("2- Renkli Cizgili Desen")
 print("3- Iki Renk Arasi Gradyan")
-secim = sayi_al("Desen secin (1-3): ", 1, 3)
+print("4- Iki Renkli (Yarisi Farkli Renk)")
+secim = sayi_al("Desen secin (1-4): ", 1, 4)
 
 genislik = sayi_al("Genislik (1 - 500 arasi piksel): ", 1, 500)
 yukseklik = sayi_al("Yukseklik (1 - 500 arasi piksel): ", 1, 500)
@@ -92,12 +116,18 @@ if secim == 1:
     desen = satranc_rengi
 elif secim == 2:
     desen = cizgili_renk
-else:   
+elif secim == 3:
     yon = yon_al()
     if yon == "yatay":
         desen = gradyan_yatay
     else:
-        desen = gradyan_dikey
+        desen = gradyan_dikey    
+else:   
+    bolme_yonu = bolme_al()
+    if bolme_yonu == "sol-sag":
+        desen = sol_sag
+    else:
+        desen = ust_alt
 
 ppm_yaz("resim.ppm", genislik, yukseklik, desen, renk1, renk2)
 print("resim.ppm olusturuldu. Bir goruntuleyici ile acabilirsiniz.")
