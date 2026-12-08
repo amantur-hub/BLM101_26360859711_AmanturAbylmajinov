@@ -7,7 +7,18 @@ Ad: Amantur
 Soyad: Abylmajinov
 Öğrenci numarası: 26360859711
 
-# Kod ne is yapıyor
+# Kurulum ve Çalıştırma:
+# Gereksinimler
+Python 3.6 veya üzeri
+Ekstra bir kütüphane kurmaya gerek yok, sadece standart Python kullanılıyor.
+# Çalıştırma Adımları
+git clone https://github.com/amantur-hub/BLM101_26360859711_AmanturAbylmajinov.git
+cd BLM101_26360859711_AmanturAbylmajinov
+Programı terminalden çalıştırın:
+python src/main.py
+(Windows'ta py src/main.py, Linux/macOS tarafında python3 src/main.py yazarak da çalıştırabilirsiniz.)
+
+# Kod ne iş yapıyor
 Program, kullanıcının sectigi desene gore tamamen kodla renkli bir ".ppm" resim dosyası ("resim.ppm") uretir. PPM (Portable Pixmap) metin tabanlı bir gorsel formatıdır. Her pikselin RGB degeri düz yazı olarak dosyaya yazılır.
 
 Desen seçenekleri:
