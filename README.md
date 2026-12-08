@@ -1,22 +1,25 @@
 # BLM101_26360859711_AmanturAbylmajinov
 
-# 2. Proje - Python ile PPM Formatında Görsel Üretici (Pixel Art Generator)
-
 # Öğrenci bilgileri:
 Ad: Amantur
 Soyad: Abylmajinov
 Öğrenci numarası: 26360859711
 
+# Projenin konusu:
+ 2.Proje - Python ile PPM Formatında
+ Görsel Üretici (Pixel Art Generator)
+
 # Kurulum ve Çalıştırma:
 # Gereksinimler
 Python 3.6 veya üzeri
 Ekstra bir kütüphane kurmaya gerek yok, sadece standart Python kullanılıyor.
-# Çalıştırma Adımları
+# Kodu Açabilme Adımları
 git clone https://github.com/amantur-hub/BLM101_26360859711_AmanturAbylmajinov.git
 cd BLM101_26360859711_AmanturAbylmajinov
 Programı terminalden çalıştırın:
 python src/main.py
 (Windows'ta py src/main.py, Linux/macOS tarafında python3 src/main.py yazarak da çalıştırabilirsiniz.)
+Kodu VS code üzerinden açmak isterseniz "PBM/PPM/PGM Viewer for Visual Studio Code" gerekebilir.
 
 # Kod ne iş yapıyor
 Program, kullanıcının sectigi desene gore tamamen kodla renkli bir ".ppm" resim dosyası ("resim.ppm") uretir. PPM (Portable Pixmap) metin tabanlı bir gorsel formatıdır. Her pikselin RGB degeri düz yazı olarak dosyaya yazılır.
@@ -31,7 +34,7 @@ python ppm_uretici.py
 
 Program sırasıyla şunları sorar: desen numarası, genişlik, yukseklik, 1. renk (R, G, B) ve 2. renk (R, G, B). Ardından "resim.ppm" dosyası oluşur. Dosya basit görüntüleyicilerle açılabilir.
 
-# Algoritmik mantığı
+# Algoritma Açıklaması
 1. Kullanıcıdan desen, boyut ve renkler alınır (geçersiz girişte tekrar sorulur).
 2. Dosyaya başlık yazılır: "P3", "genişlik yukseklik", "255".
 3. İç içe iki döngü ile (satırlar, sütünlar) her piksel için seçilen desen fonksiyonu cağrılır ve dönen (R, G, B) değeri dosyaya yazılır.
