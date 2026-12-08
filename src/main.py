@@ -34,16 +34,16 @@ def cizgili_renk(x, y, genislik, yukseklik, renk1, renk2):
 
 def yon_al():
     # Bu fonksiyon kullanicidan gradyan yonunu (yatay veya dikey) yazmasini ister.
-    # "dusey" de dikey ile ayni anlamda kabul edilir. Gecersiz giriste tekrar sorar.
+    # Gecersiz giriste tekrar sorar.
     while True:
         yon = input("Gradyan yonu (yatay / dikey): ").strip().lower()
-        if yon in ("yatay", "dikey", "dusey"):
+        if yon in ("yatay", "dikey"):
             return yon
         print("Gecersiz deger! 'yatay' veya 'dikey' yazin.")
 
 def renk_gecisi(renk1, renk2, oran):
     # Bu fonksiyon renk1 ile renk2 arasinda, oran (0 ile 1 arasi) kadar ilerlenmis rengi hesaplar.
-    # Yeni Deger = Renk1 + (Renk2 - Renk1) * oran
+    # Yeni Deger = renk1 + (renk2 - renk1) * oran
     r = int(renk1[0] + (renk2[0] - renk1[0]) * oran)
     g = int(renk1[1] + (renk2[1] - renk1[1]) * oran)
     b = int(renk1[2] + (renk2[2] - renk1[2]) * oran)
