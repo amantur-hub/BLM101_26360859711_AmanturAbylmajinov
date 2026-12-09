@@ -28,6 +28,7 @@ Desen seçenekleri:
 1. Satranç tahtası deseni
 2. Renkli çizgili desen
 3. İki renk arası gradyan 
+4. İki renk(yarısı farklı renk)
 
 # Nasıl çalıştırılır
 python ppm_uretici.py
